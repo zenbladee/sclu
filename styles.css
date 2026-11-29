@@ -119,11 +119,11 @@ img {
 .marquee {
     width: 100%;
     overflow: hidden;
-    background-color: var(--navy);
-    color: var(--butter-yellow);
+    background-color: var(--about-blue);
+    color: var(--white);
     border-top: 2px solid var(--gold);
     border-bottom: 2px solid var(--gold);
-    padding: 18px 0;
+    padding: 5px 0;
 }
 
 .marquee-track {
@@ -220,8 +220,6 @@ img {
 
 .nav-links a {
     color: var(--black);
-
-    /* No Underline */
     text-decoration: none;
     font-size: 1rem;
     font-weight: 550;
@@ -284,6 +282,38 @@ img {
     margin-bottom: var(--spacing-x-large);
 }
 
+/* PAGE HEADINGS */
+.page-intro {
+    padding: var(--spacing-medium) 5%;
+    background-color: var(--navy);
+    background-image: radial-gradient(rgba(255, 253, 247, 0.10) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+}
+
+.page-intro-content {
+    max-width: var(--max-width);
+    margin: var(--spacing-xx-large) auto;
+}
+
+.page-intro h1 {
+    margin: 0 0 var(--spacing-medium);
+}
+
+.page-intro h1::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 5px;
+    margin-top: 16px;
+    background-color: var(--gold);
+    border-radius: 10px;
+}
+
+.page-intro p {
+    max-width: 900px;
+    margin: 0 0 var(--spacing-small);
+}
+
 /* CARD CONTAINER */
 
 .card-box {
@@ -336,10 +366,6 @@ img {
     outline: solid var(--gold) 2px;
 }
 
-.button:focus {
-    outline: solid var(--about-blue) 2px;
-}
-
 .button-secondary {
     background-color: transparent;
     color: var(--white);
@@ -365,10 +391,6 @@ img {
 
 .campaign-section {
     border-bottom: 5px solid rgba(255, 253, 247, 0.3);
-}
-
-.news-section {
-    border-bottom: 5px solid rgba(21, 62, 117, 0.3);
 }
 
 
@@ -605,7 +627,8 @@ img {
     width: 100%;
     height: 375px;
     object-fit: cover;
-    object-position: center 70%;
+    object-position: center 10%;
+    aspect-ratio: 1 / 1;
     border-radius: var(--border-radius);
     box-shadow: 0 8px 24px rgba(13, 42, 79, 0.15);
 }
@@ -911,33 +934,27 @@ img {
     9. ACCESSIBILITY
 ======================================== */
 a:focus-visible, button:focus-visible {
-    outline: solid var(--about-blue);
+    outline: solid var(--navy);
+    outline-offset: 3px;
 }
 
+.page-intro :focus-visible,
+.hero :focus-visible,
+.get-involved :focus-visible,
+.contact :focus-visible { 
+    outline-color: var(--gold); 
+}
 /* ========================================
    10. CAMPAIGN.HTML
 ======================================== */
-.page-intro {
-    padding: var(--spacing-xxx-large) 5%;
-}
-
-.page-intro-content {
-    max-width: var(--max-width);
-    margin: 0 auto;
-}
-
-.page-intro h1 {
-    margin: 0 0 var(--spacing-medium);
-    max-width: 650px;
-}
-
-.page-intro p {
-    max-width: 650px;
-    margin: 0;
-    line-height: 1.8;
-}
 
 .campaign-detail {
+    background-color: var(--section-bg, var(--navy));
+    background-image: radial-gradient(var(--section-dots, rgba(255, 253, 247, 0.10)) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    color: var(--section-text, var(--white));
+    border-top: 5px solid var(--gold);
+
     display: flex;
     align-items: center;
     gap: var(--spacing-xx-large);
@@ -945,8 +962,48 @@ a:focus-visible, button:focus-visible {
     padding: var(--spacing-xxxx-large) 5%;
 }
 
+.campaign-detail a:not(.button) {
+    color: var(--section-link, var(--gold));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.campaign-detail a:is(.button) {
+    font-weight: bold;
+}
+
+#detention-free {
+    --section-bg: var(--light-blue);
+    --section-text: var(--black);
+    --section-link: var(--black);
+    --section-focus: var(--navy);
+    --section-accent: var(--gold);
+}
+
+
+#surveillance {
+    --section-bg: var(--white);
+    --section-text: var(--navy);
+    --section-link: var(--navy);
+    --section-focus: var(--navy);
+    --section-accent: var(--navy);
+}
+
+#disability-justice {
+    --section-bg: var(--about-blue);
+    --section-text: var(--white);
+    --section-link: var(--white);
+    --section-focus: var(--white);
+    --section-accent: var(--gold);
+}
+
 .campaign-detail.reverse {
     flex-direction: row-reverse;
+}
+
+.campaign-detail :focus-visible {
+    outline: 3px solid var(--section-focus, var(--gold));
+    outline-offset: 3px;
 }
 
 .campaign-media,
@@ -960,7 +1017,7 @@ a:focus-visible, button:focus-visible {
     width: 100%;
     height: auto;
     max-height: 450px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: var(--border-radius);
 }
 
@@ -969,14 +1026,32 @@ a:focus-visible, button:focus-visible {
     margin-bottom: var(--spacing-medium);
 }
 
+
 .campaign-content p {
     line-height: 1.8;
+}
+
+.campaign-content h2::after {
+    content: "";
+    display: block;
+    width: 300px;
+    height: 5px;
+    margin-top: 16px;
+    background-color: var(--section-accent, var(--gold));
+    border-radius: 10px;
+}
+
+#disability-justice .campaign-image {
+    object-fit: cover;
+    max-height: none;
+    border-radius: var(--border-radius);
 }
 
 /* ========================================
     11. RESOURCE HTML
 ======================================== */
 .resource-section {
+    background-color: var(--light-blue);
     padding: var(--spacing-xxx-large) 5%;
 }
 
@@ -986,33 +1061,53 @@ a:focus-visible, button:focus-visible {
 }
 
 .resource-content h2 {
+    color: var(--navy);
     margin-top: 0;
     margin-bottom: var(--spacing-medium);
 }
 
 .resource-content p {
+    color: var(--navy);
+    font-size: 1.25rem;
+    font-weight: bold;
     line-height: 1.8;
+}
+
+.resource-content a {
+    text-decoration: underline;
+    color: var(--navy);
 }
 
 .resource-iframe {
     display: block;
     width: 100%;
     height: 600px;
-    border: none;
+    border: 5px solid var(--navy);
     border-radius: var(--border-radius);
-    margin: var(--spacing-large) 0;
+    margin: var(--spacing-medium) 0;
 }
 
 /* ========================================
    12. TEAM HTML
 ======================================== */
 .team-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-large);
-    max-width: var(--max-width);
-    margin: 0 auto var(--spacing-xxx-large);
-    padding-bottom: var(--spacing-large);
+    padding: var(--spacing-xxx-large) max(5%, calc((100% - var(--max-width)) / 2));
+    background-color: var(--light-blue);
+    color: var(--navy);
+}
+
+.team-grid .card {
+    background-color: var(--white);
+    color: var(--navy);
+    border: 1px solid rgba(21, 62, 117, 0.12);
+    border-top: 5px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(21, 62, 117, 0.15);
+}
+
+.team-grid .card h2 {
+    margin: var(--spacing-small) 0 0;
+    font-size: 1.5rem;
 }
 
 .team-image {
@@ -1045,49 +1140,74 @@ a:focus-visible, button:focus-visible {
    13. CONTACT HTML
 ======================================== */
 .involvement {
-    max-width: var(--max-width);
+    background-color: var(--light-blue);
+    text-align: center;
+    color: var(--black);
     margin: 0 auto;
     padding: var(--spacing-xxx-large) 5%;
 }
 
 .involvement h2 {
-    margin-top: 0;
-    margin-bottom: var(--spacing-medium);
+    margin: 0 0 var(--spacing-small);
+}
+
+.involvement h2::after {
+    content: "";
+    display: block;
+    width: 250px;
+    height: 5px;
+    margin: 16px auto 0;
+    background-color: var(--gold);
+    border-radius: 10px;
 }
 
 .involvement p {
-    max-width: 900px;
+    max-width: 1200px;
+    font-size: 1.2rem;
     line-height: 1.8;
-    margin: 0;
+    margin: 0 auto;
 }
 
 /* Tally iframe */
 .application-form-container {
-    max-width: 1000px;
-    margin: 0 auto var(--spacing-xxx-large);
+    margin: 0 auto;
     padding: var(--spacing-large);
-    background-color: var(--white);
-    border-radius: var(--border-radius);
+    background-color: var(--light-blue);
+    color: var(--navy);
     overflow: hidden;
 }
 
 .application-iframe {
+    background-color: var(--light-blue);
+    color: var(--black);
     display: block;
     width: 100%;
-    min-height: 600px;
-    border: none;
+    min-height: 00px;
+    border: 5px solid var(--navy);
+    border-radius: var(--border-radius);
 }
 
 /* Collaboration Section */
 .collaboration {
     padding: var(--spacing-xxx-large) 5%;
     text-align: center;
-    background-color: var(--about-blue);
+    background-color: var(--white);
+    color: var(--navy);
 }
 
 .collaboration h2 {
     margin-top: 0;
     margin-bottom: var(--spacing-medium);
+}
+
+.collaboration h2::after {
+    content: "";
+    display: block;
+    max-width: 100%;
+    height: 5px;
+    margin: 16px auto 0;
+    background-color: var(--gold);
+    border-radius: 10px;
 }
 
 .collaboration p {
@@ -1096,31 +1216,44 @@ a:focus-visible, button:focus-visible {
     line-height: 1.8;
 }
 
+.collaboration a {
+    font-weight: bold;
+}
+
 /* Contact Section */
 .contact {
-    max-width: 900px;
-    margin: 0 auto;
+    text-align: center;
     padding: var(--spacing-xxx-large) 5%;
 }
 
 .contact h2 {
-    margin-top: 0;
-    margin-bottom: var(--spacing-medium);
+    margin: 0 0 var(--spacing-small);
+}
+
+.contact h2::after {
+    content: "";
+    display: block;
+    width: 250px;
+    height: 5px;
+    margin: 16px auto 0;
+    background-color: var(--gold);
+    border-radius: 10px;
 }
 
 .contact address {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    font-size: 1.25rem;
     gap: var(--spacing-small);
     margin-bottom: var(--spacing-large);
-    font-style: normal;
 }
 
 .contact address a {
     color: var(--white);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-align: center;
+    text-underline-offset: 3px;
 }
 
 .contact address a:hover {
@@ -1130,6 +1263,8 @@ a:focus-visible, button:focus-visible {
 /* Contact Form */
 .contact form {
     max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
 }
 
 .contact form p {
@@ -1165,7 +1300,7 @@ a:focus-visible, button:focus-visible {
    14. NEWS HTML
 ======================================== */
 .news-section {
-    background-color: var(--white);
+    background-color: var(--light-blue);
     color: var(--navy);
 }
 
@@ -1187,7 +1322,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .news-section .news-card {
-    background-color: var(--light-blue);
+    background-color: var(--navy);
     color: var(--navy);
     border: 1px solid rgba(21, 62, 117, 0.12);
     border-radius: var(--border-radius);
@@ -1210,7 +1345,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .news-section .article-source {
-    color: var(--about-blue);
+    color: var(--white);
     font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: 1px;
@@ -1219,14 +1354,14 @@ a:focus-visible, button:focus-visible {
 }
 
 .news-section .news-card h3 {
-    color: var(--black);
+    color: var(--white);
     font-size: 1.35rem;
     line-height: 1.35;
     margin: 0 0 var(--spacing-small);
 }
 
 .news-section .article-author {
-    color: var(--navy);
+    color: var(--white);
     font-size: 1rem;
     font-weight: bold;
     margin: 0 0 var(--spacing-medium);
@@ -1373,6 +1508,7 @@ a:focus-visible, button:focus-visible {
     /* TEAM HTML MOBILE */
     .team-grid { 
         grid-template-columns: 1fr;
+        padding-block: var(--spacing-xx-large);
     }
 
     /* CONTACT HTML MOBILE*/
@@ -1381,11 +1517,8 @@ a:focus-visible, button:focus-visible {
     }
 
     .application-form-container {
-        max-width: 1000px;
-        margin: 0 5% var(--spacing-xx-large);
+        margin: 0;
         padding: var(--spacing-small);
-        background-color: var(--white);
-        border-radius: var(--border-radius);
     }
 
     .application-iframe {
