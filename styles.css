@@ -1067,7 +1067,7 @@ a:focus-visible, button:focus-visible {
 ======================================== */
 .resource-section {
     background-color: var(--light-blue);
-    padding: var(--spacing-xxx-large) 5%;
+    padding: var(--spacing-large) 5%;
 }
 
 .resource-content {
@@ -1077,8 +1077,7 @@ a:focus-visible, button:focus-visible {
 
 .resource-content h2 {
     color: var(--navy);
-    margin-top: 0;
-    margin-bottom: var(--spacing-medium);
+    margin: 0 0 var (var(--spacing-small));
 }
 
 .resource-content p {
@@ -1099,7 +1098,7 @@ a:focus-visible, button:focus-visible {
     height: 600px;
     border: 5px solid var(--navy);
     border-radius: var(--border-radius);
-    margin: var(--spacing-medium) 0;
+    margin: 0;
 }
 
 /* ========================================
@@ -1283,7 +1282,18 @@ a:focus-visible, button:focus-visible {
 }
 
 .contact form p {
+    font-weight: bold;
+    font-size: 1.25rem;
     margin: 0 0 var(--spacing-medium);
+}
+
+.contact form .button {
+    display: block;
+    padding: 14px 36px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.5px;
 }
 
 .contact label {
@@ -1299,12 +1309,16 @@ a:focus-visible, button:focus-visible {
     background-color: var(--white);
     border: 1px solid var(--about-blue);
     border-radius: var(--border-radius);
+    font-size: 1rem;
 }
 
 .contact textarea {
     resize: vertical;
 }
 
+.contact input::placeholder, .contact textarea::placeholder {
+    color: rgb(159, 169, 179);
+}
 .contact input:focus, .contact textarea:focus {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
